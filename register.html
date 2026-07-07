@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Register for QuizQuarry - Online Quiz Assessment System.">
+    <title>Register - QuizQuarry</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/forms.css" rel="stylesheet">
+</head>
+<body>
+    <div id="loadingSpinner" class="d-none">
+        <div class="spinner-border" role="status"><span class="visually-hidden">Loading...</span></div>
+    </div>
+
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-logo">
+                <h3><i class="bi bi-mortarboard-fill"></i> QuizQuarry</h3>
+                <p>Create a new account</p>
+            </div>
+            <div class="alert alert-danger auth-error" id="registerError" role="alert"></div>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="mb-3">
+                    <label for="fullName" class="form-label">Full Name</label>
+                    <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" placeholder="Create a password" required>
+                </div>
+                <div class="mb-3">
+                    <label for="role" class="form-label">Role</label>
+                    <select class="form-select" id="role" required>
+                        <option value="">Select Role</option>
+                        <option value="INSTRUCTOR">Instructor</option>
+                        <option value="STUDENT">Student</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+            <div class="auth-footer">
+                Already have an account? <a href="login.html">Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        async function handleRegister(e) {
+            e.preventDefault();
+            var fullName = document.getElementById('fullName').value.trim();
+            var email = document.getElementById('email').value.trim();
+            var password = document.getElementById('password').value.trim();
+            var role = document.getElementById('role').value;
+            var errorEl = document.getElementById('registerError');
+
+            if (!fullName || !email || !password || !role) {
+                errorEl.textContent = 'Please fill in all fields.';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            try {
+                errorEl.style.display = 'none';
+                await registerAPI(fullName, email, password, role);
+                showAlert('Registration successful! Please login.', 'success');
+                setTimeout(function () {
+                    window.location.href = 'login.html';
+                }, 1500);
+            } catch (error) {
+                errorEl.textContent = error.message || 'Registration failed.';
+                errorEl.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

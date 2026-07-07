@@ -1,0 +1,18 @@
+/* Responsive Styles */
+@media (max-width: 992px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.show { transform: translateX(0); }
+    .main-content { margin-left: 0; }
+    .sidebar-toggle { display: block; }
+}
+@media (max-width: 768px) {
+    .page-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .auth-card { padding: 28px 20px; }
+    .stat-card .stat-value { font-size: 1.4rem; }
+    .quiz-timer { flex-direction: column; gap: 8px; text-align: center; }
+}
+@media (max-width: 576px) {
+    .main-content { padding: 16px; }
+    .table-container { border-radius: 8px; }
+    .table thead th, .table tbody td { padding: 10px 12px; font-size: 0.8rem; }
+}
